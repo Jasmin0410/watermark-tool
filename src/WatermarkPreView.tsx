@@ -1,20 +1,26 @@
 import { useState, useRef } from "react";
+import type Konva from "konva";
 import { Stage, Layer, Image, Text, Group } from "react-konva";
 import styled from "styled-components";
 import WatermarkSetting from "./WatermarkSetting";
 
 const PreViewContainer = styled.div`
   width: 100%;
+  min-width: 0;
   position: relative;
-  zindex: 0;
+  z-index: 0;
 `;
 
 type WatermarkPreViewProps = {
   image: HTMLImageElement;
+  onDelete: () => void;
 };
 
-export default function WatermarkPreView({ image }: WatermarkPreViewProps) {
-  const stageRef = useRef(null);
+export default function WatermarkPreView({
+  image,
+  onDelete,
+}: WatermarkPreViewProps) {
+  const stageRef = useRef<Konva.Stage | null>(null);
   const [text, setText] = useState("Watermark");
   const [opacity, setOpacity] = useState(0.5);
   const [fontSize, setFontSize] = useState(20);
@@ -23,10 +29,10 @@ export default function WatermarkPreView({ image }: WatermarkPreViewProps) {
   const height = image.height * 0.8;
   const preViewWidth = Math.min(width, 800);
   const preViewHeight = (height / width) * preViewWidth;
-  var positions = [];
-  for (var x = -width; x < width * 2; x += 180) {
-    for (var y = -height; y < height * 2; y += 120) {
-      positions.push({ x: x, y: y });
+  const positions: Array<{ x: number; y: number }> = [];
+  for (let x = -220; x < preViewWidth + 220; x += 180) {
+    for (let y = -140; y < preViewHeight + 140; y += 120) {
+      positions.push({ x, y });
     }
   }
 
@@ -41,6 +47,7 @@ export default function WatermarkPreView({ image }: WatermarkPreViewProps) {
         setText={setText}
         setOpacity={setOpacity}
         setFontSize={setFontSize}
+        onDelete={onDelete}
       />
       <Stage
         ref={stageRef}
