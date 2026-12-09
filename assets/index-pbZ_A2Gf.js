@@ -44,14 +44,14 @@ For more info see: https://github.com/konvajs/react-konva/issues/194
   display: flex;
   position: sticky;
   top: 0;
-  zindex: 10;
+  z-index: 10;
   background: var(--bg);
   padding: 8px;
-  boxsizing: border-box;
+  box-sizing: border-box;
   gap: 8px;
-  alignitems: center;
-  marginbottom: 6px;
-  flexwrap: wrap;
+  align-items: center;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
   font:
     12px Arial,
     sans-serif;
@@ -59,15 +59,16 @@ For more info see: https://github.com/konvajs/react-konva/issues/194
   display: flex;
   align-items: center;
   gap: 4px;
-`,bd=async function(e,t){let n=e.current,r=t.naturalWidth/n.width(),i=document.createElement(`a`);i.href=e.current.toDataURL({pixelRatio:r}),i.download=`watermarked.png`,i.click()};function xd({stageRef:e,image:t,watermarkText:n,opacity:r,fontSize:i,setText:a,setOpacity:o,setFontSize:s}){return(0,O.jsxs)(vd,{children:[(0,O.jsxs)(yd,{children:[`Text:`,(0,O.jsx)(`input`,{type:`text`,value:n,onChange:function(e){a(e.target.value)},style:{padding:`3px 5px`,width:`200px`,fontSize:`12px`}})]}),(0,O.jsxs)(yd,{children:[`Opacity:`,(0,O.jsx)(`input`,{type:`range`,min:`0.05`,max:`1`,step:`0.05`,value:r,onChange:function(e){o(parseFloat(e.target.value))},style:{width:`70px`}}),(0,O.jsx)(`span`,{style:{minWidth:`24px`},children:r.toFixed(2)})]}),(0,O.jsxs)(yd,{children:[`Size:`,(0,O.jsx)(`input`,{type:`range`,min:`14`,max:`60`,step:`2`,value:i,onChange:function(e){s(parseInt(e.target.value))},style:{width:`70px`}}),(0,O.jsx)(`span`,{style:{minWidth:`20px`},children:i})]}),(0,O.jsx)(`button`,{onClick:()=>{bd(e,t)},style:{padding:`4px 10px`,cursor:`pointer`,fontSize:`12px`,background:`#333`,color:`white`,border:`none`,borderRadius:`3px`},children:`Export PNG`})]})}var Sd=si.div`
+`,bd=function(e,t){let n=e.current;if(!n)return;let r=t.naturalWidth/n.width(),i=document.createElement(`a`);i.href=n.toDataURL({pixelRatio:r}),i.download=`watermarked.png`,i.click()};function xd({stageRef:e,image:t,watermarkText:n,opacity:r,fontSize:i,setText:a,setOpacity:o,setFontSize:s,onDelete:c}){return(0,O.jsxs)(vd,{children:[(0,O.jsxs)(yd,{children:[`Text:`,(0,O.jsx)(`input`,{type:`text`,value:n,onChange:function(e){a(e.target.value)},style:{padding:`3px 5px`,width:`200px`,fontSize:`12px`}})]}),(0,O.jsxs)(yd,{children:[`Opacity:`,(0,O.jsx)(`input`,{type:`range`,min:`0.05`,max:`1`,step:`0.05`,value:r,onChange:function(e){o(parseFloat(e.target.value))},style:{width:`70px`}}),(0,O.jsx)(`span`,{style:{minWidth:`24px`},children:r.toFixed(2)})]}),(0,O.jsxs)(yd,{children:[`Size:`,(0,O.jsx)(`input`,{type:`range`,min:`14`,max:`60`,step:`2`,value:i,onChange:function(e){s(parseInt(e.target.value))},style:{width:`70px`}}),(0,O.jsx)(`span`,{style:{minWidth:`20px`},children:i})]}),(0,O.jsx)(`button`,{onClick:()=>{bd(e,t)},style:{padding:`4px 10px`,cursor:`pointer`,fontSize:`12px`,background:`#333`,color:`white`,border:`none`,borderRadius:`3px`},children:`Export PNG`}),(0,O.jsx)(`button`,{type:`button`,onClick:c,style:{padding:`4px 10px`,cursor:`pointer`,fontSize:`12px`,background:`#b42318`,color:`white`,border:`none`,borderRadius:`3px`},children:`Delete Image`})]})}var Sd=si.div`
   width: 100%;
+  min-width: 0;
   position: relative;
-  zindex: 0;
-`;function Cd({image:e}){let t=(0,v.useRef)(null),[n,r]=(0,v.useState)(`Watermark`),[i,a]=(0,v.useState)(.5),[o,s]=(0,v.useState)(20),c=e.width*.8,l=e.height*.8,u=Math.min(c,800),d=l/c*u;for(var f=[],p=-c;p<c*2;p+=180)for(var m=-l;m<l*2;m+=120)f.push({x:p,y:m});return(0,O.jsxs)(Sd,{children:[(0,O.jsx)(xd,{stageRef:t,image:e,watermarkText:n,opacity:i,fontSize:o,setText:r,setOpacity:a,setFontSize:s}),(0,O.jsx)(_d,{ref:t,width:u,height:d,style:{border:`1px solid #ccc`},children:(0,O.jsxs)(ud,{children:[(0,O.jsx)(fd,{image:e,width:u,height:d}),(0,O.jsx)(dd,{children:f.map(function(e,t){return(0,O.jsx)(pd,{x:e.x,y:e.y,text:n,fontSize:o,fontFamily:`Arial`,fill:`white`,opacity:i,rotation:-30},t)})})]})})]})}var wd=si.section`
+  z-index: 0;
+`;function Cd({image:e,onDelete:t}){let n=(0,v.useRef)(null),[r,i]=(0,v.useState)(`Watermark`),[a,o]=(0,v.useState)(.5),[s,c]=(0,v.useState)(20),l=e.width*.8,u=e.height*.8,d=Math.min(l,800),f=u/l*d,p=[];for(let e=-220;e<d+220;e+=180)for(let t=-140;t<f+140;t+=120)p.push({x:e,y:t});return(0,O.jsxs)(Sd,{children:[(0,O.jsx)(xd,{stageRef:n,image:e,watermarkText:r,opacity:a,fontSize:s,setText:i,setOpacity:o,setFontSize:c,onDelete:t}),(0,O.jsx)(_d,{ref:n,width:d,height:f,style:{border:`1px solid #ccc`},children:(0,O.jsxs)(ud,{children:[(0,O.jsx)(fd,{image:e,width:d,height:f}),(0,O.jsx)(dd,{children:p.map(function(e,t){return(0,O.jsx)(pd,{x:e.x,y:e.y,text:r,fontSize:s,fontFamily:`Arial`,fill:`white`,opacity:a,rotation:-30},t)})})]})})]})}var wd=si.section`
   border: 2px dashed #ccc;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   height: 60vh;
-`;function Td(e){let[t,n]=(0,v.useState)(null);return(0,v.useEffect)(()=>{if(!e)return;let t=!0,r=URL.createObjectURL(e),i=new Image;return i.onload=()=>{t&&n({file:e,image:i})},i.onerror=()=>{t&&n(null)},i.src=r,()=>{t=!1,URL.revokeObjectURL(r)}},[e]),t?.file===e?t.image:null}function Ed(){let[e,t]=(0,v.useState)(null),{getRootProps:n,getInputProps:r}=rt({accept:{"image/*":[]},multiple:!1,onDrop:e=>t(e[0]??null)}),i=Td(e);return(0,O.jsxs)(O.Fragment,{children:[(0,O.jsx)(`h3`,{children:`Watermark Tool`}),i?(0,O.jsx)(Cd,{image:i}):(0,O.jsx)(wd,{children:(0,O.jsxs)(`div`,{...n({className:`dropzone`}),children:[(0,O.jsx)(`input`,{...r()}),(0,O.jsx)(`p`,{children:`Please drag and drop an image here, or tap to select an image`})]})})]})}(0,y.createRoot)(document.getElementById(`root`)).render((0,O.jsx)(v.StrictMode,{children:(0,O.jsx)(Ed,{})}));
+`;function Td(e){let[t,n]=(0,v.useState)(null),[r,i]=(0,v.useState)(!1);if((0,v.useEffect)(()=>{if(!e)return;let t=!0,r=new FileReader;return r.onload=()=>{if(!t||typeof r.result!=`string`)return;let a=new Image;a.onload=()=>{t&&(i(!1),n({file:e,image:a}))},a.onerror=()=>{t&&(n(null),i(!0))},a.src=r.result},r.onerror=()=>{t&&(n(null),i(!0))},r.readAsDataURL(e),()=>{t=!1,r.abort()}},[e]),!e)return{image:null,error:!1,loading:!1};let a=t?.file===e?t.image:null;return{image:a,error:r,loading:!a&&!r}}function Ed(){let[e,t]=(0,v.useState)(null),{getRootProps:n,getInputProps:r}=rt({accept:{"image/*":[]},multiple:!0,onDrop:e=>t(e[0]??null)}),{image:i,error:a,loading:o}=Td(e);return(0,O.jsxs)(O.Fragment,{children:[(0,O.jsx)(`h3`,{children:`Watermark Tool`}),i?(0,O.jsx)(Cd,{image:i,onDelete:()=>t(null)}):(0,O.jsx)(wd,{children:(0,O.jsxs)(`div`,{...n({className:`dropzone`}),children:[(0,O.jsx)(`input`,{...r()}),(0,O.jsx)(`p`,{children:o?`Loading image...`:a?`The selected file could not be loaded. Please choose another image.`:`Please drag and drop an image here, or tap to select an image`})]})})]})}(0,y.createRoot)(document.getElementById(`root`)).render((0,O.jsx)(v.StrictMode,{children:(0,O.jsx)(Ed,{})}));
