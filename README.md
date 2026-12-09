@@ -9,4 +9,4 @@ Watermark tool that can add watermark text and adjust text size and transparency
 ---
 
 ## Todo List
-- [v] 移除加上的圖片
+- [x] 移除加上的圖片
